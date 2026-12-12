@@ -223,7 +223,7 @@ function gerarPrograma(prog) {
                     erro(item.loc, "Nome de variável já declarada.");
                 const tipo = resolverTipo(d.tipo, item.dims);
                 tabelaVars.set(item.nome, { nome: item.nome, tipo, escopo: global ? "global" : "local", endereco, ref: false });
-                tabela.push({ pai, nome: item.nome, categoria: "variável", tipo: nomeTipo(tipo), escopo: nomeEscopo, endereco, tamanho: tamanho(tipo) });
+                tabela.push({ pai, nome: item.nome, categoria: "variável", tipo: nomeTipo(tipo), escopo: global ? "global" : "local", endereco, tamanho: tamanho(tipo) });
                 nomes.push(...nomesPosicoes(item.nome, tipo));
                 iniciais.push(...valoresIniciais(tipo));
                 endereco += tamanho(tipo);
@@ -255,7 +255,7 @@ function gerarPrograma(prog) {
                 escopo.temps[n] = escopo.global
                     ? { guardar: ["ARZG", endereco], carregar: ["CRVG", endereco], d: endereco + 1 }
                     : { guardar: ["ARZL", endereco], carregar: ["CRVL", endereco], d: endereco };
-                tabela.push({ pai: escopo.pai, nome: n, categoria: "temporário", tipo: "endereço", escopo: escopo.nome, endereco, tamanho: 1 });
+                tabela.push({ pai: escopo.pai, nome: n, categoria: "temporário", tipo: "endereço", escopo: escopo.global ? "global" : "local", endereco, tamanho: 1 });
                 escopo.nomes[endereco] = n;
                 escopo.iniciais[endereco] = 0;
             };
@@ -643,7 +643,7 @@ function gerarPrograma(prog) {
         });
         const params = {};
         for (const [nome, s] of vars) {
-            tabela.push({ pai: id, nome, categoria: "parâmetro", tipo: nomeTipo(s.tipo), escopo: rt.nome, endereco: s.endereco, mecanismo: s.ref ? "referência" : "valor" });
+            tabela.push({ pai: id, nome, categoria: "parâmetro", tipo: nomeTipo(s.tipo), escopo: "local", endereco: s.endereco, mecanismo: s.ref ? "referência" : "valor" });
             params[s.endereco] = s.ref ? `${nome} (ref: endereço)` : nome;
         }
 
