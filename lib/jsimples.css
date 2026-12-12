@@ -1,0 +1,237 @@
+/* Estilos do componente JSimples (lib/jsimples.js). Variáveis --jsimples-* podem ser
+   sobrescritas pela página que o embute (p. ex. um tema do Quarto). */
+.jsimples {
+  --jsimples-border: #d0d7de;
+  --jsimples-bg: #ffffff;
+  --jsimples-bar: #f6f8fa;
+  --jsimples-accent: #1f6feb;
+  --jsimples-text: #1f2328;
+  --jsimples-muted: #656d76;
+  --jsimples-error: #cf222e;
+  --jsimples-warn: #9a6700;
+  --jsimples-mono: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  color: var(--jsimples-text);
+  font-size: 0.95rem;
+  margin: 1em 0;
+}
+.jsimples-root {
+  border: 1px solid var(--jsimples-border);
+  border-radius: 6px;
+  background: var(--jsimples-bg);
+  overflow: hidden;
+}
+.jsimples-page .jsimples-root {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  height: 100%;
+}
+.jsimples-page .jsimples-left {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--jsimples-border);
+}
+.jsimples-page .jsimples-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.jsimples-page .jsimples-editor {
+  flex: 1;
+  min-height: 0;
+}
+.jsimples-page .jsimples-editor .CodeMirror,
+.jsimples-page .jsimples-textarea {
+  height: 100%;
+}
+.jsimples-page .jsimples-panel {
+  flex: 1;
+  max-height: none;
+}
+@media (max-width: 800px) {
+  .jsimples-page .jsimples-root {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(18em, 3fr) minmax(12em, 2fr);
+  }
+  .jsimples-page .jsimples-left {
+    border-right: 0;
+    border-bottom: 1px solid var(--jsimples-border);
+  }
+}
+
+.jsimples-toolbar,
+.jsimples-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  align-items: center;
+  padding: 0.4em 0.5em;
+  background: var(--jsimples-bar);
+  border-bottom: 1px solid var(--jsimples-border);
+}
+.jsimples-toolbar,
+.jsimples-tabs,
+.jsimples-symtab {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.jsimples-inline .jsimples-tabs {
+  border-top: 1px solid var(--jsimples-border);
+}
+.jsimples-btn,
+.jsimples-examples,
+.jsimples-inputs {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.25em 0.7em;
+  border: 1px solid var(--jsimples-border);
+  border-radius: 5px;
+  background: var(--jsimples-bg);
+  color: var(--jsimples-text);
+  line-height: 1.4;
+}
+.jsimples-btn {
+  cursor: pointer;
+}
+.jsimples-btn:hover:not(:disabled) {
+  border-color: var(--jsimples-accent);
+}
+.jsimples-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.jsimples-primary {
+  background: var(--jsimples-accent);
+  border-color: var(--jsimples-accent);
+  color: #fff;
+}
+.jsimples-inputs {
+  margin-left: auto;
+  width: 9em;
+  font-family: var(--jsimples-mono);
+}
+.jsimples-tab {
+  border-color: transparent;
+  background: transparent;
+}
+.jsimples-tab.jsimples-active {
+  border-color: var(--jsimples-border);
+  background: var(--jsimples-bg);
+  font-weight: 600;
+}
+
+.jsimples-editor .CodeMirror {
+  height: auto;
+  font-family: var(--jsimples-mono);
+  font-size: 0.9rem;
+}
+.jsimples-textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 12em;
+  border: 0;
+  padding: 0.6em;
+  resize: vertical;
+  font-family: var(--jsimples-mono);
+  font-size: 0.9rem;
+  tab-size: 4;
+}
+.jsimples-error-line {
+  background: #ffebe9;
+}
+
+.jsimples-panel {
+  max-height: 18em;
+  overflow: auto;
+  padding: 0.5em 0.8em;
+  font-family: var(--jsimples-mono);
+  font-size: 0.88rem;
+}
+.jsimples-panel-out:empty::before {
+  content: "Clique em ▶ Executar (ou Ctrl+Enter) para compilar e executar.";
+  color: var(--jsimples-muted);
+  font-family: system-ui, sans-serif;
+}
+.jsimples-panel-mvs:empty::before,
+.jsimples-panel-sym:empty::before {
+  content: "Compile o programa para ver esta aba.";
+  color: var(--jsimples-muted);
+  font-family: system-ui, sans-serif;
+}
+.jsimples-line {
+  white-space: pre-wrap;
+  min-height: 1.3em;
+}
+.jsimples-muted {
+  color: var(--jsimples-muted);
+  font-style: italic;
+}
+.jsimples-error {
+  color: var(--jsimples-error);
+}
+.jsimples-warn {
+  color: var(--jsimples-warn);
+}
+.jsimples-prompt {
+  color: var(--jsimples-muted);
+}
+.jsimples-echo {
+  color: var(--jsimples-accent);
+}
+.jsimples-ask-field {
+  font: inherit;
+  width: 8em;
+  border: 0;
+  border-bottom: 1px solid var(--jsimples-accent);
+  outline: none;
+  background: transparent;
+}
+.jsimples-ask-field.jsimples-invalid {
+  border-bottom-color: var(--jsimples-error);
+}
+
+.jsimples-listing {
+  margin: 0;
+  font-family: var(--jsimples-mono);
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.jsimples-instr {
+  display: grid;
+  grid-template-columns: 2.5em 3em 4em auto;
+}
+.jsimples-addr {
+  color: var(--jsimples-muted);
+  text-align: right;
+  padding-right: 0.8em;
+}
+.jsimples-label {
+  color: var(--jsimples-warn);
+}
+.jsimples-op {
+  color: var(--jsimples-accent);
+  font-weight: 600;
+}
+.jsimples-symtab {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.jsimples-symtab th,
+.jsimples-symtab td {
+  border: 1px solid var(--jsimples-border);
+  padding: 0.15em 0.5em;
+  text-align: left;
+}
+.jsimples-symtab th {
+  background: var(--jsimples-bar);
+}
+
+/* realce de sintaxe (CodeMirror 5) */
+.jsimples .cm-keyword { color: #8250df; font-weight: 600; }
+.jsimples .cm-type { color: #0550ae; }
+.jsimples .cm-operator { color: #cf222e; }
+.jsimples .cm-number,
+.jsimples .cm-atom { color: #0a3069; }
+.jsimples .cm-def { color: #953800; }
+.jsimples .cm-variable { color: var(--jsimples-text); }

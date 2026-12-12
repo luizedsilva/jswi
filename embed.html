@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jswi — exemplo de página com programas embutidos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.css">
+  <link rel="stylesheet" href="lib/jsimples.css">
+  <style>
+    body { max-width: 46em; margin: 2em auto; padding: 0 1em; line-height: 1.55;
+           font-family: Georgia, "Times New Roman", serif; color: #1f2328; }
+    code { font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>Programas executáveis no texto</h1>
+  <p>Esta página mostra como um livro ou uma apostila embute programas da linguagem
+    Simples. Cada bloco com a classe <code>jsimples</code> vira um editor com os botões
+    <em>Executar</em> e <em>Código MVS</em>.</p>
+
+  <h2>Laço enquanto</h2>
+  <p>Repare no par <code>DSVF</code>/<code>DSVS</code> que forma o laço: use o botão
+    <em>Código MVS</em>.</p>
+<div class="jsimples">
+programa contagem
+    inteiro n
+inicio
+    n &lt;- 5
+    enquanto n &gt; 0 faca
+        escreva n
+        n &lt;- n - 1
+    fimenquanto
+fimprograma
+</div>
+
+  <h2>Entrada de dados</h2>
+  <p>Os valores de <code>data-inputs</code> alimentam os comandos <code>leia</code>.
+    Apague-os da caixa <em>entradas</em> para digitá-los no terminal.</p>
+<div class="jsimples" data-inputs="12 30">
+programa soma
+    inteiro x y
+inicio
+    leia x
+    leia y
+    escreva x + y
+fimprograma
+</div>
+
+  <h2>Código MVS aberto de início</h2>
+<div class="jsimples" data-show-mvs>
+programa teste
+    inteiro x
+    proc muda(ref inteiro a)
+    inicio
+        a &lt;- 7
+    fimproc
+inicio
+    muda(x)
+    escreva x
+fimprograma
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/addon/mode/simple.js"></script>
+  <script src="lib/simples.js"></script>
+  <script src="lib/mvs.js"></script>
+  <script src="lib/jsimples.js"></script>
+  <script>JSimples.autoMount(".jsimples");</script>
+</body>
+</html>

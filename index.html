@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jswi — linguagem Simples e MVS no navegador</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.css">
+  <link rel="stylesheet" href="lib/jsimples.css">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f6f8fa;
+    }
+    header {
+      display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap;
+      padding: 0.5em 1em; background: #0d1117; color: #e6edf3;
+    }
+    header h1 { font-size: 1.1rem; margin: 0; }
+    header span { color: #9198a1; font-size: 0.85rem; }
+    header a { color: #79c0ff; font-size: 0.85rem; margin-left: auto; }
+    main { flex: 1; min-height: 0; padding: 0.6em; }
+    #app { height: 100%; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>jswi</h1>
+    <span>jsimples web interpreter: compilador da linguagem Simples e máquina virtual MVS, no navegador</span>
+    <a href="embed.html">Como embutir num livro</a>
+  </header>
+  <main>
+<div id="app" data-layout="page" data-examples>programa primeiros_passos
+    inteiro a b
+inicio
+    a &lt;- 7
+    b &lt;- a * 3 + 2
+    escreva a
+    escreva b
+fimprograma</div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/addon/mode/simple.js"></script>
+  <script src="lib/simples.js"></script>
+  <script src="lib/mvs.js"></script>
+  <script src="lib/examples.js"></script>
+  <script src="lib/jsimples.js"></script>
+  <script>
+    window.jsimplesApp = JSimples.mount("#app");
+  </script>
+</body>
+</html>

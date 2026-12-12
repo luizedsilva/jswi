@@ -1,0 +1,13 @@
+node_modules/
+
+# saída do Quarto
+quarto/*.html
+!quarto/jsimples-header.html
+quarto/*_files/
+.quarto/
+
+# sistema e editores
+.DS_Store
+*~
+.vscode/
+.idea/

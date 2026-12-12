@@ -1,0 +1,38 @@
+---
+title: "Programas Simples executáveis no Quarto"
+lang: pt-BR
+format:
+  html:
+    include-in-header: jsimples-header.html
+---
+
+Um bloco de código dentro de uma div com a classe `jsimples` vira um editor
+com os botões *Executar* e *Código MVS*.
+
+::: {.jsimples}
+```
+programa contagem
+    inteiro n
+inicio
+    n <- 3
+    enquanto n > 0 faca
+        escreva n
+        n <- n - 1
+    fimenquanto
+fimprograma
+```
+:::
+
+Com valores para os comandos `leia`:
+
+::: {.jsimples data-inputs="12 30"}
+```
+programa soma
+    inteiro x y
+inicio
+    leia x
+    leia y
+    escreva x + y
+fimprograma
+```
+:::
