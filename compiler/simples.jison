@@ -460,9 +460,22 @@ function gerarPrograma(prog) {
 
     /* --------------------------------------------------------- comandos */
 
+    /* A primeira instrução de cada comando leva stmt = linha do comando: é onde o
+       depurador de alto nível para (Próxima, Entrar, Sair, pontos de parada). */
     function gerarComandos(lista) {
-        for (const c of lista) gerarComando(c);
+        for (const c of lista) {
+            const inicio = codigo.length;
+            gerarComando(c);
+            if (codigo.length > inicio) codigo[inicio].stmt = c.loc.first_line;
+        }
     }
+
+    /* variáveis visíveis num escopo, para o depurador: { nome, tipo, endereco, ref, categoria } */
+    const variaveisDe = (vars, categoria) =>
+        [...vars.values()].map((v) => ({
+            nome: v.nome, tipo: v.tipo, endereco: v.endereco, ref: !!v.ref,
+            categoria: v.endereco < 0 ? "parâmetro" : categoria,
+        }));
 
     function gerarComando(c) {
         switch (c.no) {
@@ -608,11 +621,17 @@ function gerarPrograma(prog) {
         emitir("ENSP", null, rt.loc, `L${simbolo.rotulo}`);
         if (escopo.nvars > 0) emitir("AMEM", escopo.nvars, rt.locInicio);
         saida.push(...corpo);
+        const fim = saida.length;
         if (escopo.nvars > 0) emitir("DMEM", escopo.nvars, rt.locFim);
         emitir("RTSP", n, rt.locFim);
+        saida[fim].stmt = rt.locFim.first_line;
+        const variaveis = variaveisDe(vars, "local");
+        if (ehFuncao)
+            variaveis.unshift({ nome: rt.nome, tipo: simbolo.tipo, endereco: simbolo.enderecoRetorno, ref: false, categoria: "retorno" });
         memoria.rotinas[`L${simbolo.rotulo}`] = {
             nome: rt.nome, categoria: simbolo.categoria, nparams: n, params,
             retorno: ehFuncao ? simbolo.enderecoRetorno : null, locais: nomesLocais.slice(0, escopo.nvars),
+            variaveis,
         };
         return saida;
     }
@@ -641,8 +660,11 @@ function gerarPrograma(prog) {
         emitir("NADA", null, prog.locInicio, "L0");
     }
     mvs.push(...principal);
+    const fim = mvs.length;
     if (escopo.nvars > 0) emitir("DMEM", escopo.nvars, prog.locFim);
     emitir("FIMP", null, prog.locFim);
+    mvs[fim].stmt = prog.locFim.first_line;
+    memoria.variaveis = variaveisDe(globais, "global");
 
     return { syntaxTree: prog, mvs, symbolTable: tabela, memory: memoria };
 }

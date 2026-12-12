@@ -54,7 +54,19 @@ cada registro e os parâmetros, variáveis locais e temporários sob cada rotina
 interrompe a execução. Laços com mais de 100 000 desvios são interrompidos
 automaticamente. Valores lógicos aparecem como `V` e `F`.
 
-**🐞 Depurar** executa o programa uma instrução por vez, na aba **Depuração**:
+**🐞 Depurar** executa o programa comando a comando, como um depurador comum. Um
+painel ao lado do editor mostra as variáveis em contexto (as da rotina em execução,
+com parâmetros e valor de retorno, e as globais), com vetores e registros que se
+abrem com **+**/**−**, os valores que acabaram de mudar destacados e a pilha de
+chamadas. A linha que vai ser executada fica destacada no editor.
+
+- **Próxima ⤵** (F10) executa o comando inteiro, sem entrar nas rotinas chamadas;
+- **Entrar ↘** (F11) para no primeiro comando da rotina chamada;
+- **Sair ↗** (Shift+F11) termina a rotina atual e para em quem a chamou;
+- **Continuar ⏵** (F8) segue até o próximo ponto de parada ou o fim. Um clique na margem,
+  à esquerda do número da linha, marca ou desmarca um ponto de parada (●).
+
+**⚙ Depuração MVS** executa o programa uma instrução da MVS por vez, na aba **Depuração MVS**:
 
 - a próxima instrução, com nome, descrição e efeito, destacada no Vetor P; a linha
   correspondente do programa fica destacada no editor;

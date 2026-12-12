@@ -36,8 +36,11 @@
   flex-direction: column;
   min-height: 0;
 }
-.jsimples-page .jsimples-editor {
+.jsimples-page .jsimples-edrow {
   flex: 1;
+  min-height: 0;
+}
+.jsimples-page .jsimples-editor {
   min-height: 0;
 }
 .jsimples-page .jsimples-editor .CodeMirror,
@@ -444,4 +447,89 @@
 }
 .jsimples-inline .jsimples-panel-dbg {
   max-height: 36em;
+}
+
+/* ------------------------------------------ depuração: variáveis ao lado do editor */
+.jsimples-edrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.jsimples-editor {
+  flex: 3 1 24em;
+  min-width: 0;
+}
+.jsimples-vars {
+  flex: 1 1 15em;
+  min-width: 0;
+  max-width: 100%;
+  border-left: 1px solid var(--jsimples-border);
+  background: var(--jsimples-bar);
+  overflow: auto;
+  padding: 0.4em 0.6em;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  box-sizing: border-box;
+}
+.jsimples-inline .jsimples-vars {
+  max-height: 24em;
+}
+.jsimples-page .jsimples-edrow {
+  flex-wrap: nowrap;
+}
+.jsimples-page .jsimples-vars {
+  flex: 0 0 17em;
+}
+.jsimples-vars-head {
+  font-weight: 600;
+  margin-bottom: 0.2em;
+}
+.jsimples-vars-ended .jsimples-vars-head {
+  color: var(--jsimples-muted);
+}
+.jsimples-vars-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.jsimples-vars-table td {
+  padding: 0.1em 0.3em;
+  border-top: 1px solid var(--jsimples-border);
+  vertical-align: top;
+}
+.jsimples-var-name {
+  white-space: nowrap;
+}
+.jsimples-var-note {
+  color: var(--jsimples-muted);
+  font-size: 0.8em;
+}
+.jsimples-var-value {
+  font-family: var(--jsimples-mono);
+  font-size: 0.82rem;
+  word-break: break-all;
+}
+.jsimples-vars-table tr.jsimples-changed .jsimples-var-value {
+  background: #fff8c5;
+  font-weight: 700;
+}
+.jsimples-calls {
+  margin: 0;
+  padding-left: 1.4em;
+}
+.jsimples-calls-top {
+  font-weight: 600;
+}
+
+/* pontos de parada na margem do editor */
+.jsimples .jsimples-bp-gutter {
+  width: 0.9em;
+  cursor: pointer;
+}
+.jsimples-bp {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: 0.15em;
+  border-radius: 50%;
+  background: #cf222e;
 }
