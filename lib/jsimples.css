@@ -78,8 +78,7 @@
   border-top: 1px solid var(--jsimples-border);
 }
 .jsimples-btn,
-.jsimples-examples,
-.jsimples-inputs {
+.jsimples-examples {
   font: inherit;
   font-size: 0.85rem;
   padding: 0.25em 0.7em;
@@ -103,11 +102,6 @@
   background: var(--jsimples-accent);
   border-color: var(--jsimples-accent);
   color: #fff;
-}
-.jsimples-inputs {
-  margin-left: auto;
-  width: 9em;
-  font-family: var(--jsimples-mono);
 }
 .jsimples-tab {
   border-color: transparent;
@@ -172,22 +166,53 @@
 .jsimples-warn {
   color: var(--jsimples-warn);
 }
+
+/* terminal (aba "Terminal"): fundo escuro, cursor na última linha */
+.jsimples-panel-out {
+  --jsimples-term-bg: #0d1117;
+  --jsimples-term-text: #e6edf3;
+  background: var(--jsimples-term-bg);
+  color: var(--jsimples-term-text);
+  cursor: text;
+  min-height: 6em;
+}
+.jsimples-panel-out .jsimples-muted { color: #8b949e; }
+.jsimples-panel-out .jsimples-error { color: #ff7b72; }
+.jsimples-panel-out .jsimples-warn { color: #d29922; }
+.jsimples-panel-out:empty::before { color: #8b949e; }
 .jsimples-prompt {
-  color: var(--jsimples-muted);
+  color: #3fb950;
+  font-weight: 600;
 }
 .jsimples-echo {
-  color: var(--jsimples-accent);
+  color: #79c0ff;
+}
+.jsimples-ask {
+  display: flex;
+  align-items: baseline;
 }
 .jsimples-ask-field {
   font: inherit;
-  width: 8em;
+  color: #79c0ff;
+  caret-color: #3fb950;
+  flex: 0 1 10em;
+  min-width: 4em;
   border: 0;
-  border-bottom: 1px solid var(--jsimples-accent);
+  padding: 0;
   outline: none;
   background: transparent;
 }
+.jsimples-hint {
+  color: #8b949e;
+  font-style: italic;
+  font-size: 0.85em;
+  margin-left: 0.5em;
+}
 .jsimples-ask-field.jsimples-invalid {
-  border-bottom-color: var(--jsimples-error);
+  color: #ff7b72;
+}
+.jsimples-ask-field.jsimples-invalid + .jsimples-hint {
+  color: #ff7b72;
 }
 
 .jsimples-listing {

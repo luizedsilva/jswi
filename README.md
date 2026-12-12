@@ -42,8 +42,9 @@ Abra <http://localhost:8000/>. O editor (CodeMirror 5) vem de um CDN; sem intern
 página continua funcionando com uma caixa de texto simples no lugar do editor.
 
 Na página: escolha um programa em **Exemplos…**, clique em **▶ Executar** (ou
-Ctrl+Enter). Os valores da caixa **entradas** alimentam os comandos `leia`; quando
-acabam, o terminal pede o próximo valor. **Código MVS** compila e mostra as
+Ctrl+Enter). A saída aparece na aba **Terminal**. Cada `leia` pede um valor ali
+mesmo: digite o número e tecle Enter. Uma linha pode trazer vários valores
+separados por espaço (`12 30`); os que sobram atendem aos próximos `leia`. **Código MVS** compila e mostra as
 instruções geradas; a aba **Símbolos** mostra a tabela de símbolos. **■ Parar**
 interrompe a execução. Laços com mais de 100 000 desvios são interrompidos
 automaticamente. Valores lógicos aparecem como `V` e `F`.
@@ -91,7 +92,7 @@ elemento é o programa inicial. No Quarto, ponha esse trecho num arquivo incluí
 `include-in-header` e escreva:
 
 ````markdown
-::: {.jsimples data-inputs="12 30"}
+::: {.jsimples}
 ```
 programa soma
     inteiro x y
@@ -116,7 +117,7 @@ Atributos aceitos pelo componente:
 
 | Atributo | Efeito |
 | --- | --- |
-| `data-inputs="12 30"` | Valores para os comandos `leia`. |
+| `data-inputs="12 30"` | Opcional: valores já fornecidos aos comandos `leia`, que então não perguntam no terminal. |
 | `data-height="14em"` | Altura do editor. |
 | `data-show-mvs` | Mostra o código MVS ao carregar a página. |
 | `data-readonly` | Editor somente leitura. |

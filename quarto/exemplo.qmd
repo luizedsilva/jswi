@@ -23,9 +23,9 @@ fimprograma
 ```
 :::
 
-Com valores para os comandos `leia`:
+Com leitura no terminal (digite um número e tecle Enter a cada `leia`):
 
-::: {.jsimples data-inputs="12 30"}
+::: {.jsimples}
 ```
 programa soma
     inteiro x y
