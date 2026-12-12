@@ -32,7 +32,7 @@ programa soma
 inicio
     leia x
     leia y
-    escreva x + y
+    escreva "Soma: " (x + y)
 fimprograma
 ```
 :::

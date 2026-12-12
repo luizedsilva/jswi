@@ -30,7 +30,7 @@ inicio
     escreva g[i]
     escreva g[0].z[i]
     h <- g[i]
-    escreva h.x + h.y
+    escreva (h.x + h.y)
     escreva soma(g[0].z 1)
     escreva soma(h.z 0)
 fimprograma

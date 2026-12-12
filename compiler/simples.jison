@@ -37,7 +37,7 @@ const NOMES_TOKENS = {
     T_PROC: "proc", T_ENDPROC: "fimproc", T_REF: "ref", T_FUNC: "func", T_ENDFUNC: "fimfunc",
     T_DEF: "def", T_ENDDEF: "fimdef", T_RECORD: "registro", T_ROUTINE_START: "nome de rotina",
     T_IDENTIFIER: "identificador", T_NUMBER: "número", T_REALNUM: "número real",
-    T_STRING: "texto entre aspas", EOF: "fim do arquivo"
+    T_STRING: "texto entre aspas", EOF: "fim do arquivo", T_EOL: "fim da linha"
 };
 
 parser.parseError = function (str, hash) {
@@ -53,6 +53,8 @@ parser.parseError = function (str, hash) {
             .map((t) => NOMES_TOKENS[t] || t);
         const achado = hash.token === "EOF" || hash.token === 1 ? "fim do arquivo" : `"${hash.text}"`;
         mensagem = `Erro de sintaxe: encontrado ${achado}, esperado ${esperado.join(", ")}.`;
+        if (hash.expected.includes("'T_EOL'") && /^(\+|-|\*|\/|div|<|>|=|e|ou)$/.test(hash.text))
+            mensagem = `Erro de sintaxe: encontrado "${hash.text}" no escreva. Os itens do escreva são separados por espaço; uma expressão com operadores deve ficar entre parênteses, como (x + 1).`;
     } else {
         /* erro léxico: str traz o trecho do programa e uma linha com ^ sob o símbolo */
         const linhas = str.split("\n");
@@ -523,20 +525,31 @@ function gerarPrograma(prog) {
                 }
                 return;
             }
+            /* Empilha os n valores e um único ESCR n os escreve na mesma linha, um após o
+               outro, pulando linha no fim. Os elementos de um vetor ou registro inteiro
+               saem separados por espaço (CRCT " " entre eles). */
             case "escreva": {
-                if (c.expr.no === "acesso") {
-                    const a = analisarAcesso(c.expr.acesso);
-                    if (!ehBasico(a.tipo)) {
-                        const h = alca(a, "@endereço");
-                        for (const f of folhas(a.tipo)) {
-                            carregarElemento(h, f.desl, c.loc);
-                            emitir("ESCR", null, c.loc);
+                let n = 0;
+                for (const e of c.exprs) {
+                    if (e.no === "acesso") {
+                        const a = analisarAcesso(e.acesso);
+                        if (!ehBasico(a.tipo)) {
+                            const h = alca(a, "@endereço");
+                            folhas(a.tipo).forEach((f, k) => {
+                                if (k > 0) {
+                                    emitir("CRCT", " ", e.loc);
+                                    n++;
+                                }
+                                carregarElemento(h, f.desl, e.loc);
+                                n++;
+                            });
+                            continue;
                         }
-                        return;
                     }
+                    gerarExpressao(e);
+                    n++;
                 }
-                gerarExpressao(c.expr);
-                emitir("ESCR", null, c.loc);
+                emitir("ESCR", n > 1 ? n : null, c.loc);
                 return;
             }
             case "se": {
@@ -674,8 +687,14 @@ function gerarPrograma(prog) {
 /* ======================================================= análise léxica */
 
 %lex
+/* escrita: depois de "escreva", a quebra de linha (fora de parênteses) vira T_EOL e
+   encerra a lista de itens do comando */
+%s escrita
 %%
 
+<escrita>[ \t\r]+       /* espaços */
+<escrita>\n             if (!this.parens) { this.popState(); return 'T_EOL'; }
+<escrita><<EOF>>        this.popState(); return 'T_EOL';
 \s+                     /* espaços e quebras de linha */
 "//".*                  /* comentário até o fim da linha */
 
@@ -684,7 +703,7 @@ function gerarPrograma(prog) {
 "inicio"                return 'T_START';
 
 "leia"                  return 'T_READ';
-"escreva"               return 'T_PRINT';
+"escreva"               this.begin('escrita'); this.parens = 0; return 'T_PRINT';
 
 "senao"                 return 'T_ELSE';
 "se"                    return 'T_IF';
@@ -710,8 +729,8 @@ function gerarPrograma(prog) {
 "ou"                    return 'T_OR';
 "nao"                   return 'T_NOT';
 
-"("                     return 'T_OPEN';
-")"                     return 'T_CLOSE';
+"("                     this.parens = (this.parens || 0) + 1; return 'T_OPEN';
+")"                     if (this.parens) this.parens--; return 'T_CLOSE';
 "["                     return 'T_LBRACKET';
 "]"                     return 'T_RBRACKET';
 "."                     return 'T_DOT';
@@ -842,8 +861,8 @@ comandos
 comando
     : T_READ acesso
         { $$ = no("leia", @1, { destino: $2 }); }
-    | T_PRINT expressao
-        { $$ = no("escreva", @1, { expr: $2 }); }
+    | T_PRINT itens_escrita T_EOL
+        { $$ = no("escreva", @1, { exprs: $2 }); }
     | acesso T_ATRIB expressao
         { $$ = no("atribuicao", @2, { destino: $1, expr: $3 }); }
     | T_IF expressao T_THEN comandos T_ELSE comandos T_ENDIF
@@ -857,6 +876,13 @@ comando
 chamada
     : T_ROUTINE_START T_OPEN argumentos T_CLOSE
         { $$ = no("chamada", @1, { nome: $1, args: $3 }); }
+    ;
+
+/* escreva a "texto" (x + 1) v[i]: termos separados por espaço; uma expressão com
+   operadores vai entre parênteses */
+itens_escrita
+    : termo                      { $$ = [$1]; }
+    | itens_escrita termo        { $$ = $1.concat([$2]); }
     ;
 
 argumentos

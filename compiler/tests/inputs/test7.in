@@ -7,5 +7,5 @@ programa nome_programa
     fimproc
 inicio
     le(x y)
-    escreva x + y
+    escreva (x + y)
 fimprograma

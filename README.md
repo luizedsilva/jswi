@@ -114,10 +114,16 @@ inicio
     leia nome
     leia a
     leia b
-    escreva nome
-    escreva (a + b) / 2
+    escreva nome ", média " ((a + b) / 2)
 fimprograma
 ```
+
+**`escreva` com vários itens**, separados por espaço, como os argumentos de uma chamada:
+`escreva "Soma de " x " e " y ": " (x + y)`. Cada item é um termo: variável, `v[i]`,
+`p.x`, constante, chamada de função ou expressão entre parênteses; uma expressão com
+operadores precisa dos parênteses (`escreva x + 1` é erro). Os itens saem um após o
+outro, sem separador, e a linha só é pulada no fim do comando; o `escreva` termina no
+fim da linha (fora de parênteses).
 
 **Vetores e registros**, com a sintaxe e o modelo de memória do
 [JSimples v2](https://jsimples.joaoragazzo.dev/v2/#/linguagem):
@@ -125,7 +131,8 @@ fimprograma
 - vetor: `inteiro v[10]`, índices de 0 a 9; matriz: `real m[3][4]`;
 - registro: `def … fimdef Nome` e depois `registro Nome p`; os campos podem ser
   vetores ou outros registros: `a.nascimento.dia`, `turma[i].notas[j]`;
-- `leia v`, `escreva p` e `q <- p` agem no vetor ou registro inteiro, posição por posição;
+- `leia v`, `escreva p` e `q <- p` agem no vetor ou registro inteiro, posição por posição
+  (no `escreva`, os elementos saem na mesma linha, separados por espaço);
 - vetores e registros só passam a rotinas por referência: `proc ordena(ref inteiro a[5])`;
 - índice constante fora do vetor é erro de compilação; índice calculado não é conferido
   na execução, como em C.
@@ -139,6 +146,7 @@ como na v2. Diferenças em relação às 31 instruções originais:
 | Instrução | Efeito |
 | --- | --- |
 | `DIVR` | divisão real: `M[s−1] ← M[s−1] / M[s]; s ← s−1` |
+| `ESCR n` | escreve os `n` valores do topo na mesma linha e pula linha; sem argumento, escreve só o topo |
 | `LEIA t` | lê um valor do tipo `t` (`real`, `logico` ou `literal`); sem argumento, lê inteiro |
 | `CRCT k` | `k` pode ser inteiro, real, `V`/`F` ou texto entre aspas |
 
@@ -186,7 +194,7 @@ programa soma
 inicio
     leia x
     leia y
-    escreva x + y
+    escreva "Soma: " (x + y)
 fimprograma
 ```
 :::

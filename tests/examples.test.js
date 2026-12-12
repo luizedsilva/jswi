@@ -20,7 +20,8 @@ require(lib("examples.js"));
     const out = [];
     const inputs = [...(ex.inputs || [])];
     const r = await MVS.run(res.mvs, {
-      output: (v) => out.push(v),
+      // uma linha com vários itens (ESCR n) vira o texto escrito no terminal
+      output: (v) => out.push(Array.isArray(v) ? v.map((x) => (x === true ? "V" : x === false ? "F" : String(x))).join("") : v),
       input: async (type) => {
         const p = MVS.parseInput(String(inputs.shift()), type);
         if (!p.ok) throw new Error(`entrada inválida para ${type}`);

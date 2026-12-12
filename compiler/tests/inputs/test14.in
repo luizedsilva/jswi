@@ -3,10 +3,10 @@ programa saudacao
     logico gosta
 inicio
     leia nome
-    escreva "Olá, " + nome + "!"
+    escreva ("Olá, " + nome + "!")
     leia gosta
     se gosta entao
-        escreva nome + " gosta de compiladores"
+        escreva (nome + " gosta de compiladores")
     senao
         escreva "Ainda vai gostar"
     fimse
