@@ -126,8 +126,8 @@ fimprograma
   Maiúsculas e minúsculas são diferentes (`Soma` e `soma` são nomes distintos).
 - **Nome de rotina**: numa chamada ou declaração, o nome vem **colado** ao `(`:
   `fatorial(n)`. Com espaço (`fatorial (n)`), o nome é lido como variável.
-- **Constantes**: inteiras (`42`), reais com ponto e dígitos dos dois lados (`3.5`,
-  `0.25`; não valem `3.` nem `.5`), lógicas `V` e `F` e literais entre aspas duplas
+- **Constantes**: inteiras (`42`), reais com vírgula (ou ponto) e dígitos dos dois lados
+  (`3,5`, `0,25`, ou `3.5`; não valem `3,` nem `,5`), lógicas `V` e `F` e literais entre aspas duplas
   (`"Olá"`), numa só linha, sem sequências de escape e sem aspas dentro. Não há
   constantes negativas: escreva `0 - 1`.
 - **Símbolos**: `<-` `+ - * /` `> < =` `( ) [ ] .`
@@ -268,9 +268,9 @@ uma comparação, use parênteses: `nao (x = y)`. Não há `>=`, `<=`, `<>` nem 
 | `+` `-` `*` | inteiro ou real | inteiro, ou real se um dos dois for real |
 | `+` | literal e literal | literal (concatenação) |
 | `div` | inteiro e inteiro | inteiro (quociente truncado: `7 div 2` = 3, `(0 - 7) div 2` = −3) |
-| `/` | inteiro ou real | real (`7 / 2` = 3.5) |
+| `/` | inteiro ou real | real (`7 / 2` = 3,5) |
 | `>` `<` | números, ou literal e literal (ordem alfabética) | logico |
-| `=` | números, ou dois valores do mesmo tipo básico | logico (`1 = 1.0` é `V`) |
+| `=` | números, ou dois valores do mesmo tipo básico | logico (`1 = 1,0` é `V`) |
 | `e` `ou` | logico e logico | logico |
 | `nao` | logico | logico |
 
@@ -280,12 +280,13 @@ e campos. Um índice deve ser inteiro.
 ### Entrada e saída
 
 - `leia` espera um valor do tipo do destino. Inteiro: dígitos com sinal opcional (`-12`).
-  Real: aceita ponto ou vírgula (`3.5`, `3,5`, `1e3`). Lógico: `V`, `F`, `verdadeiro`
+  Real: aceita vírgula ou ponto (`3,5`, `3.5`, `1e3`). Lógico: `V`, `F`, `verdadeiro`
   ou `falso`, em maiúsculas ou minúsculas. Literal: a linha inteira digitada.
 - Uma linha digitada pode trazer vários números ou lógicos separados por espaço; eles
   atendem aos `leia` seguintes. Um valor inválido é recusado e pedido de novo.
-- Na saída, lógicos aparecem como `V` e `F`, e reais sem zeros desnecessários
-  (`6.0` sai como `6`, `0.5` como `0.5`).
+- Na saída, lógicos aparecem como `V` e `F`, e reais com vírgula decimal e sem zeros
+  desnecessários (`6,0` sai como `6`, `0,5` como `0,5`). O código MVS, gerado pelo
+  compilador, continua usando ponto nas constantes reais (`CRCT 0.5`).
 
 ### Erros e limites
 

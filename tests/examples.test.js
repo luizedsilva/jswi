@@ -21,7 +21,8 @@ require(lib("examples.js"));
     const inputs = [...(ex.inputs || [])];
     const r = await MVS.run(res.mvs, {
       // uma linha com vários itens (ESCR n) vira o texto escrito no terminal
-      output: (v) => out.push(Array.isArray(v) ? v.map((x) => (x === true ? "V" : x === false ? "F" : String(x))).join("") : v),
+      // inteiros e lógicos ficam como valores; reais (não inteiros) como o usuário os vê: "7,75"
+      output: (v) => out.push(Array.isArray(v) ? v.map(MVS.format).join("") : typeof v === "number" && !Number.isInteger(v) ? MVS.format(v) : v),
       input: async (type) => {
         const p = MVS.parseInput(String(inputs.shift()), type);
         if (!p.ok) throw new Error(`entrada inválida para ${type}`);

@@ -785,7 +785,7 @@ function gerarPrograma(prog) {
 [a-zA-Z_][a-zA-Z0-9_]*(?=\()   return 'T_ROUTINE_START';
 [a-zA-Z_][a-zA-Z0-9_]*         return 'T_IDENTIFIER';
 
-[0-9]+"."[0-9]+         return 'T_REALNUM';
+[0-9]+[.,][0-9]+        return 'T_REALNUM';
 [0-9]+                  return 'T_NUMBER';
 \"[^"\n]*\"             yytext = yytext.slice(1, -1); return 'T_STRING';
 
@@ -945,7 +945,7 @@ termo
     : acesso                            { $$ = no("acesso", @1, { acesso: $1 }); }
     | chamada                           { $$ = $1; }
     | T_NUMBER                          { $$ = no("num", @1, { valor: parseInt($1, 10) }); }
-    | T_REALNUM                         { $$ = no("real", @1, { valor: parseFloat($1) }); }
+    | T_REALNUM                         { $$ = no("real", @1, { valor: parseFloat($1.replace(",", ".")) }); }
     | T_STRING                          { $$ = no("texto", @1, { valor: $1 }); }
     | T_T                               { $$ = no("logico", @1, { valor: true }); }
     | T_F                               { $$ = no("logico", @1, { valor: false }); }
