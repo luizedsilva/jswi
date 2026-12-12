@@ -533,3 +533,9 @@
   border-radius: 50%;
   background: #cf222e;
 }
+
+/* Depurar com o painel de variáveis aberto: um clique o fecha */
+.jsimples-btn.jsimples-on {
+  background: #ddf4ff;
+  border-color: #54aeff;
+}

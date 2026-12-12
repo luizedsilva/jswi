@@ -66,6 +66,9 @@ chamadas. A linha que vai ser executada fica destacada no editor.
 - **Continuar ⏵** (F8) segue até o próximo ponto de parada ou o fim. Um clique na margem,
   à esquerda do número da linha, marca ou desmarca um ponto de parada (●).
 
+Ao terminar, o painel mostra os valores finais das variáveis e continua aberto; um novo
+clique em **🐞 Depurar** (destacado enquanto o painel está aberto) o esconde.
+
 **⚙ Depuração MVS** executa o programa uma instrução da MVS por vez, na aba **Depuração MVS**:
 
 - a próxima instrução, com nome, descrição e efeito, destacada no Vetor P; a linha
