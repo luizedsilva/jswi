@@ -6,9 +6,10 @@ painel de saída) e um componente que transforma blocos de código de qualquer p
 HTML ou Quarto em programas executáveis.
 
 Este projeto deriva do [JSimples](https://github.com/luizedsilva/jsimples) (aplicação
-React de João Ragazzo e Luiz Eduardo da Silva). O compilador e a MVS são os mesmos; a
-interface foi reescrita em JavaScript puro, sem React nem etapa de build, para poder
-ser embutida em livros.
+React de João Ragazzo e Luiz Eduardo da Silva). A interface foi reescrita em
+JavaScript puro, sem React nem etapa de build, para poder ser embutida em livros. A
+linguagem ganhou os tipos `real` e `literal`, vetores e registros (veja
+[A linguagem Simples no jswi](#a-linguagem-simples-no-jswi)).
 
 > **Por que não há WebAssembly?** O compilador do JSimples é gerado pelo
 > [Jison](https://gerhobbelt.github.io/jison/) e já é JavaScript, assim como a MVS.
@@ -43,8 +44,9 @@ página continua funcionando com uma caixa de texto simples no lugar do editor.
 
 Na página: escolha um programa em **Exemplos…**, clique em **▶ Executar** (ou
 Ctrl+Enter). A saída aparece na aba **Terminal**. Cada `leia` pede um valor ali
-mesmo: digite o número e tecle Enter. Uma linha pode trazer vários valores
-separados por espaço (`12 30`); os que sobram atendem aos próximos `leia`. **Código MVS** compila e mostra as
+mesmo: digite o valor e tecle Enter. Uma linha pode trazer vários números
+separados por espaço (`12 30`); os que sobram atendem aos próximos `leia`. Para um
+`literal`, a linha inteira é o valor. **Código MVS** compila e mostra as
 instruções geradas; a aba **Símbolos** mostra a tabela de símbolos. **■ Parar**
 interrompe a execução. Laços com mais de 100 000 desvios são interrompidos
 automaticamente. Valores lógicos aparecem como `V` e `F`.
@@ -58,13 +60,67 @@ npm test
 ```
 
 Executa `tests/compiler.test.sh` (compara o código MVS gerado com
-`compiler/tests/expected/`) e `tests/examples.test.js` (compila e executa cada
-exemplo e confere a saída).
+`compiler/tests/expected/`), `tests/examples.test.js` (compila e executa cada
+exemplo e confere a saída) e `tests/erros.test.js` (programas errados devem ser
+recusados com a mensagem e a linha certas).
+
+## A linguagem Simples no jswi
+
+Além do que o JSimples original aceita (inteiro, logico, se, enquanto, proc, func,
+`ref`), o jswi tem:
+
+**Tipos `real` e `literal`.** Constantes como `3.5` e `"texto"`. `+ - *` aceitam
+inteiros e reais (com um real, o resultado é real); `+` também junta dois literais.
+`div` é a divisão inteira (só inteiros) e `/` é a divisão real (sempre dá real).
+`> <` comparam números ou literais; `=` compara dois valores do mesmo tipo. Um
+inteiro pode ser atribuído a um real, mas não o contrário. Comentários vão de `//`
+ao fim da linha.
+
+```
+programa media
+    real a b
+    literal nome
+inicio
+    leia nome
+    leia a
+    leia b
+    escreva nome
+    escreva (a + b) / 2
+fimprograma
+```
+
+**Vetores e registros**, com a sintaxe e o modelo de memória do
+[JSimples v2](https://jsimples.joaoragazzo.dev/v2/#/linguagem):
+
+- vetor: `inteiro v[10]`, índices de 0 a 9; matriz: `real m[3][4]`;
+- registro: `def … fimdef Nome` e depois `registro Nome p`; os campos podem ser
+  vetores ou outros registros: `a.nascimento.dia`, `turma[i].notas[j]`;
+- `leia v`, `escreva p` e `q <- p` agem no vetor ou registro inteiro, posição por posição;
+- vetores e registros só passam a rotinas por referência: `proc ordena(ref inteiro a[5])`;
+- índice constante fora do vetor é erro de compilação; índice calculado não é conferido
+  na execução, como em C.
+
+**Na MVS**, cada posição da Pilha M guarda um valor completo (inteiro, real, logico
+ou literal); vetores e registros ocupam posições consecutivas. O endereço de `p.y` é
+conhecido na compilação; o de `v[i]` é calculado na pilha, guardado nos temporários
+`@endereço`/`@elemento` (e `@base`, na cópia de agregados) e acessado com `CRVI`/`ARMI`,
+como na v2. Diferenças em relação às 31 instruções originais:
+
+| Instrução | Efeito |
+| --- | --- |
+| `DIVR` | divisão real: `M[s−1] ← M[s−1] / M[s]; s ← s−1` |
+| `LEIA t` | lê um valor do tipo `t` (`real`, `logico` ou `literal`); sem argumento, lê inteiro |
+| `CRCT k` | `k` pode ser inteiro, real, `V`/`F` ou texto entre aspas |
+
+Valores lógicos ficam como `V` e `F` na pilha e no terminal. `DIVI` e `DIVR`
+param a execução em divisão por zero.
 
 ## Alterar a gramática
 
-`lib/simples.js` é gerado e está no repositório, então só é preciso regerá-lo ao
-editar `compiler/simples.jison`. Isso exige o Jison, instalado pelo npm:
+O compilador tem duas fases, as duas em `compiler/simples.jison`: as regras da
+gramática só montam a árvore sintática; a função `gerarPrograma` confere os tipos e
+gera o código MVS. `lib/simples.js` é gerado e está no repositório, então só é
+preciso regerá-lo ao editar a gramática. Isso exige o Jison, instalado pelo npm:
 
 ```bash
 npm install

@@ -1,0 +1,36 @@
+programa c
+    def
+        inteiro x y
+        real z[2]
+    fimdef R
+    registro R g[2] h
+    inteiro i
+    proc copia(ref registro R a ref registro R b)
+        registro R tmp
+    inicio
+        tmp <- a
+        a <- b
+        b <- tmp
+    fimproc
+    func real soma(ref real v[2] inteiro k)
+        real loc[2]
+    inicio
+        loc <- v
+        loc[k] <- loc[k] + 100
+        soma <- loc[0] + loc[1]
+    fimfunc
+inicio
+    i <- 1
+    leia g[0]
+    leia g[i].x
+    leia g[i].y
+    g[i].z[0] <- 0.5
+    g[i].z[i] <- 1.5
+    copia(g[0] g[i])
+    escreva g[i]
+    escreva g[0].z[i]
+    h <- g[i]
+    escreva h.x + h.y
+    escreva soma(g[0].z 1)
+    escreva soma(h.z 0)
+fimprograma

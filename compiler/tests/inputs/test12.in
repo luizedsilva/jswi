@@ -1,0 +1,12 @@
+programa enderecos
+    def
+        inteiro x y
+    fimdef Ponto
+    registro Ponto p
+    inteiro v[3] i
+inicio
+    p.y <- 5
+    i <- 2
+    v[i] <- p.y
+    escreva v[2]
+fimprograma

@@ -21,7 +21,11 @@ require(lib("examples.js"));
     const inputs = [...(ex.inputs || [])];
     const r = await MVS.run(res.mvs, {
       output: (v) => out.push(v),
-      input: async () => inputs.shift(),
+      input: async (type) => {
+        const p = MVS.parseInput(String(inputs.shift()), type);
+        if (!p.ok) throw new Error(`entrada inválida para ${type}`);
+        return p.value;
+      },
     }).done;
     const ok = r.status === "ok" && JSON.stringify(out) === JSON.stringify(ex.expected || []);
     if (!ok) failed++;

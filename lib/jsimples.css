@@ -260,3 +260,5 @@
 .jsimples .cm-atom { color: #0a3069; }
 .jsimples .cm-def { color: #953800; }
 .jsimples .cm-variable { color: var(--jsimples-text); }
+.jsimples .cm-string { color: #0a7d32; }
+.jsimples .cm-comment { color: var(--jsimples-muted); font-style: italic; }

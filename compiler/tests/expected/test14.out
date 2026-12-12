@@ -1,0 +1,25 @@
+	INPP	
+	AMEM	2
+	LEIA	literal
+	ARZG	0
+	CRCT	"Olá, "
+	CRVG	0
+	SOMA	
+	CRCT	"!"
+	SOMA	
+	ESCR	
+	LEIA	logico
+	ARZG	1
+	CRVG	1
+	DSVF	L1
+	CRVG	0
+	CRCT	" gosta de compiladores"
+	SOMA	
+	ESCR	
+	DSVS	L2
+L1	NADA	
+	CRCT	"Ainda vai gostar"
+	ESCR	
+L2	NADA	
+	DMEM	2
+	FIMP	

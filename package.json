@@ -5,7 +5,7 @@
   "description": "Compilador da linguagem Simples e máquina virtual MVS no navegador, com componente embutível em páginas HTML e Quarto.",
   "scripts": {
     "build": "jison compiler/simples.jison -o lib/simples.js",
-    "test": "bash tests/compiler.test.sh && node tests/examples.test.js",
+    "test": "bash tests/compiler.test.sh && node tests/examples.test.js && node tests/erros.test.js",
     "serve": "python3 -m http.server 8000"
   },
   "devDependencies": {
