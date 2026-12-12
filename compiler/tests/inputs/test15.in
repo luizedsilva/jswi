@@ -1,0 +1,19 @@
+programa iniciais
+    literal t
+    logico l v[2]
+    real r
+    inteiro i
+    func logico f()
+    inicio
+    fimfunc
+    proc q()
+        literal u
+        inteiro k
+    inicio
+        escreva "[" u "]" k
+    fimproc
+inicio
+    escreva "[" t "]" l v r i
+    escreva (l = F) f()
+    q()
+fimprograma

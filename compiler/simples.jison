@@ -128,6 +128,15 @@ function nomesPosicoes(nome, t, saida = []) {
     return saida;
 }
 
+/* valor inicial de cada posição: 0 (inteiro, real), F (logico) e "" (literal) */
+const valorInicial = (t) => (t.k === "logico" ? false : t.k === "literal" ? "" : 0);
+function valoresIniciais(t, saida = []) {
+    if (t.k === "vetor") for (let i = 0; i < t.n; i++) valoresIniciais(t.elem, saida);
+    else if (t.k === "registro") for (const c of t.campos) valoresIniciais(c.tipo, saida);
+    else saida.push(valorInicial(t));
+    return saida;
+}
+
 /* =================================================== listagem do código MVS */
 
 function formatarInstrucao(r) {
@@ -136,6 +145,7 @@ function formatarInstrucao(r) {
     else if (p === true) p = "V";
     else if (p === false) p = "F";
     else if (r.instruction === "CRCT" && typeof p === "string") p = JSON.stringify(p);
+    if (r.value !== undefined) p += " " + (r.value === false ? "F" : r.value === true ? "V" : JSON.stringify(r.value));
     return `${r.label ?? ""}\t${r.instruction}\t${p}`;
 }
 
@@ -200,7 +210,7 @@ function gerarPrograma(prog) {
             tabela.push({ pai: id, nome: c.nome, categoria: "campo", tipo: nomeTipo(c.tipo), escopo: d.nome, endereco: `+${c.desl}`, tamanho: tamanho(c.tipo) });
     }
 
-    function declararVariaveis(decls, tabelaVars, global, nomeEscopo, nomes, pai) {
+    function declararVariaveis(decls, tabelaVars, global, nomeEscopo, nomes, pai, iniciais) {
         let endereco = 0;
         for (const d of decls) {
             if (d.no === "def") {
@@ -215,6 +225,7 @@ function gerarPrograma(prog) {
                 tabelaVars.set(item.nome, { nome: item.nome, tipo, escopo: global ? "global" : "local", endereco, ref: false });
                 tabela.push({ pai, nome: item.nome, categoria: "variável", tipo: nomeTipo(tipo), escopo: nomeEscopo, endereco, tamanho: tamanho(tipo) });
                 nomes.push(...nomesPosicoes(item.nome, tipo));
+                iniciais.push(...valoresIniciais(tipo));
                 endereco += tamanho(tipo);
             }
         }
@@ -223,6 +234,20 @@ function gerarPrograma(prog) {
 
     /* Temporários de endereço do escopo, criados no primeiro acesso calculado.
        @endereço e @elemento nascem juntos; @base só na cópia de agregado calculado. */
+    /* AMEM n reserva n posições com 0; AMEM n v, com o valor v. Posições seguidas com o
+       mesmo valor inicial ficam num só AMEM. */
+    function alocar(iniciais, n, loc) {
+        let i = 0;
+        while (i < n) {
+            const v = iniciais[i] === undefined ? 0 : iniciais[i];
+            let j = i + 1;
+            while (j < n && (iniciais[j] === undefined ? 0 : iniciais[j]) === v) j++;
+            emitir("AMEM", j - i, loc);
+            if (v !== 0) codigo[codigo.length - 1].value = v;
+            i = j;
+        }
+    }
+
     function temporario(nome) {
         if (!escopo.temps[nome]) {
             const criar = (n) => {
@@ -232,6 +257,7 @@ function gerarPrograma(prog) {
                     : { guardar: ["ARZL", endereco], carregar: ["CRVL", endereco], d: endereco };
                 tabela.push({ pai: escopo.pai, nome: n, categoria: "temporário", tipo: "endereço", escopo: escopo.nome, endereco, tamanho: 1 });
                 escopo.nomes[endereco] = n;
+                escopo.iniciais[endereco] = 0;
             };
             if (nome === "@base") criar("@base");
             else { criar("@endereço"); criar("@elemento"); }
@@ -439,7 +465,7 @@ function gerarPrograma(prog) {
         if (!comoFuncao && r.categoria === "função") erro(c.loc, `A função "${c.nome}" devolve um valor: use-a numa expressão.`);
         if (c.args.length !== r.params.length)
             erro(c.loc, `Quantidade de parâmetros errada! ${c.nome} espera ${r.params.length} e recebeu ${c.args.length}.`);
-        if (comoFuncao) emitir("AMEM", 1, c.loc);
+        if (comoFuncao) alocar([valorInicial(r.tipo)], 1, c.loc);
         c.args.forEach((arg, i) => {
             const p = r.params[i];
             if (p.ref) {
@@ -622,8 +648,9 @@ function gerarPrograma(prog) {
         }
 
         const nomesLocais = [];
-        const nlocais = declararVariaveis(rt.decls, vars, false, rt.nome, nomesLocais, id);
-        escopo = { nome: rt.nome, global: false, vars, nvars: nlocais, temps: {}, rotina: simbolo, nomes: nomesLocais, pai: id };
+        const iniciaisLocais = [];
+        const nlocais = declararVariaveis(rt.decls, vars, false, rt.nome, nomesLocais, id, iniciaisLocais);
+        escopo = { nome: rt.nome, global: false, vars, nvars: nlocais, temps: {}, rotina: simbolo, nomes: nomesLocais, pai: id, iniciais: iniciaisLocais };
         const corpo = [];
         codigo = corpo;
         gerarComandos(rt.corpo);
@@ -632,7 +659,7 @@ function gerarPrograma(prog) {
         const saida = [];
         codigo = saida;
         emitir("ENSP", null, rt.loc, `L${simbolo.rotulo}`);
-        if (escopo.nvars > 0) emitir("AMEM", escopo.nvars, rt.locInicio);
+        alocar(escopo.iniciais, escopo.nvars, rt.locInicio);
         saida.push(...corpo);
         const fim = saida.length;
         if (escopo.nvars > 0) emitir("DMEM", escopo.nvars, rt.locFim);
@@ -653,12 +680,13 @@ function gerarPrograma(prog) {
 
     /* mapa da memória para o depurador: nome de cada posição global e de cada quadro */
     const memoria = { globais: [], rotinas: {} };
-    const nglobais = declararVariaveis(prog.decls, globais, true, "global", memoria.globais);
+    const iniciaisGlobais = [];
+    const nglobais = declararVariaveis(prog.decls, globais, true, "global", memoria.globais, undefined, iniciaisGlobais);
 
     const codigoRotinas = [];
     for (const rt of prog.rotinas) codigoRotinas.push(...gerarRotina(rt));
 
-    escopo = { nome: "global", global: true, vars: globais, nvars: nglobais, temps: {}, rotina: null, nomes: memoria.globais };
+    escopo = { nome: "global", global: true, vars: globais, nvars: nglobais, temps: {}, rotina: null, nomes: memoria.globais, iniciais: iniciaisGlobais };
     const principal = [];
     codigo = principal;
     gerarComandos(prog.corpo);
@@ -666,7 +694,7 @@ function gerarPrograma(prog) {
     const mvs = [];
     codigo = mvs;
     emitir("INPP", null, prog.loc);
-    if (escopo.nvars > 0) emitir("AMEM", escopo.nvars, prog.loc);
+    alocar(escopo.iniciais, escopo.nvars, prog.loc);
     if (codigoRotinas.length) {
         emitir("DSVS", "L0", prog.loc);
         mvs.push(...codigoRotinas);

@@ -1,5 +1,6 @@
 	INPP	
-	AMEM	4
+	AMEM	2
+	AMEM	2 F
 	DSVS	L0
 L1	ENSP	
 	CRVI	-3

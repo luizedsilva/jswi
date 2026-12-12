@@ -1,5 +1,6 @@
 	INPP	
-	AMEM	2
+	AMEM	1 ""
+	AMEM	1 F
 	LEIA	literal
 	ARZG	0
 	CRCT	"Olá, "

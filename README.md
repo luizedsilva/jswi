@@ -296,8 +296,9 @@ e campos. Um índice deve ser inteiro.
   um laço infinito trave a página, a execução para após 100.000 desvios.
 - Índices calculados não são conferidos na execução, como em C: `v[i]` com `i` fora do
   vetor acessa outra posição da memória.
-- As variáveis começam com `0`, inclusive as lógicas e literais: inicialize-as antes de
-  usar.
+- As variáveis começam com um valor inicial conforme o tipo: `0` (inteiro e real), `F`
+  (logico) e `""` (literal), inclusive os elementos de vetores e os campos de registros.
+  O valor de uma função que não atribui nada ao próprio nome também é esse.
 - Os números são os do JavaScript: inteiros são exatos até 2⁵³ e não "dão a volta" ao
   passar de um limite.
 
@@ -343,6 +344,7 @@ como na v2. Diferenças em relação às 31 instruções originais:
 
 | Instrução | Efeito |
 | --- | --- |
+| `AMEM n v` | reserva `n` posições com o valor inicial `v` (`F` ou `""`); sem `v`, com `0`. O compilador agrupa as posições seguidas de mesmo valor inicial |
 | `DIVR` | divisão real: `M[s−1] ← M[s−1] / M[s]; s ← s−1` |
 | `ESCR n` | escreve os `n` valores do topo na mesma linha e pula linha; sem argumento, escreve só o topo |
 | `LEIA t` | lê um valor do tipo `t` (`real`, `logico` ou `literal`); sem argumento, lê inteiro |
