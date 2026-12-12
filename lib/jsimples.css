@@ -48,6 +48,9 @@
   flex: 1;
   max-height: none;
 }
+.jsimples-page .jsimples-panel-out .jsimples-terminal {
+  max-height: none;
+}
 @media (max-width: 800px) {
   .jsimples-page .jsimples-root {
     grid-template-columns: 1fr;
@@ -141,7 +144,7 @@
   font-family: var(--jsimples-mono);
   font-size: 0.88rem;
 }
-.jsimples-panel-out:empty::before {
+.jsimples-terminal:empty::before {
   content: "Clique em ▶ Executar (ou Ctrl+Enter) para compilar e executar.";
   color: var(--jsimples-muted);
   font-family: system-ui, sans-serif;
@@ -167,8 +170,21 @@
   color: var(--jsimples-warn);
 }
 
-/* terminal (aba "Terminal"): fundo escuro, cursor na última linha */
+/* terminal (aba "Terminal" ou dentro da aba "Depuração"): fundo escuro, cursor na última linha */
 .jsimples-panel-out {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0d1117;
+}
+.jsimples-terminal {
+  flex: 1;
+  overflow: auto;
+  padding: 0.5em 0.8em;
+  max-height: 18em;
+  box-sizing: border-box;
+  font-family: var(--jsimples-mono);
+  font-size: 0.88rem;
   --jsimples-term-bg: #0d1117;
   --jsimples-term-text: #e6edf3;
   background: var(--jsimples-term-bg);
@@ -176,10 +192,10 @@
   cursor: text;
   min-height: 6em;
 }
-.jsimples-panel-out .jsimples-muted { color: #8b949e; }
-.jsimples-panel-out .jsimples-error { color: #ff7b72; }
-.jsimples-panel-out .jsimples-warn { color: #d29922; }
-.jsimples-panel-out:empty::before { color: #8b949e; }
+.jsimples-terminal .jsimples-muted { color: #8b949e; }
+.jsimples-terminal .jsimples-error { color: #ff7b72; }
+.jsimples-terminal .jsimples-warn { color: #d29922; }
+.jsimples-terminal:empty::before { color: #8b949e; }
 .jsimples-prompt {
   color: #3fb950;
   font-weight: 600;
@@ -262,3 +278,170 @@
 .jsimples .cm-variable { color: var(--jsimples-text); }
 .jsimples .cm-string { color: #0a7d32; }
 .jsimples .cm-comment { color: var(--jsimples-muted); font-style: italic; }
+
+/* ---------------------------------------------------------------- depurador */
+.jsimples-current-line {
+  background: #fff8c5;
+}
+.jsimples-panel-dbg {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.jsimples-panel-dbg:empty::before {
+  content: "Clique em 🐞 Depurar para executar o programa uma instrução por vez.";
+  color: var(--jsimples-muted);
+}
+.jsimples-dbg-head {
+  margin-bottom: 0.4em;
+}
+.jsimples-dbg-label {
+  color: var(--jsimples-muted);
+}
+.jsimples-dbg-instr {
+  font-family: var(--jsimples-mono);
+  font-weight: 700;
+  color: var(--jsimples-accent);
+}
+.jsimples-dbg-desc {
+  font-size: 0.85rem;
+  margin-top: 0.15em;
+}
+.jsimples-dbg-effect {
+  font-family: var(--jsimples-mono);
+  font-size: 0.82rem;
+  color: var(--jsimples-muted);
+}
+.jsimples-dbg-regs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 0.9em;
+  align-items: baseline;
+  font-family: var(--jsimples-mono);
+  font-size: 0.85rem;
+  margin-bottom: 0.5em;
+}
+.jsimples-reg {
+  background: var(--jsimples-bar);
+  border: 1px solid var(--jsimples-border);
+  border-radius: 4px;
+  padding: 0 0.45em;
+}
+.jsimples-dbg-calls {
+  color: var(--jsimples-muted);
+  font-family: system-ui, sans-serif;
+}
+.jsimples-dbg-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+}
+.jsimples-dbg-prog {
+  flex: 1 1 11em;
+  min-width: 0;
+}
+.jsimples-dbg-stack {
+  flex: 3 1 18em;
+  min-width: 0;
+}
+.jsimples-dbg-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--jsimples-muted);
+  margin: 0.5em 0 0.2em;
+}
+.jsimples-dbg-box {
+  position: relative;
+  max-height: 16em;
+  overflow: auto;
+  border: 1px solid var(--jsimples-border);
+  border-radius: 4px;
+  font-family: var(--jsimples-mono);
+  font-size: 0.82rem;
+}
+.jsimples-dbg-prog .jsimples-instr {
+  padding: 0 0.3em;
+}
+.jsimples-instr.jsimples-current {
+  background: #fff8c5;
+  outline: 1px solid #d4a72c;
+}
+.jsimples-dbg-term .jsimples-terminal {
+  max-height: 9em;
+  min-height: 4em;
+  border-radius: 4px;
+}
+.jsimples-stack {
+  border-collapse: collapse;
+  width: 100%;
+}
+.jsimples-stack th {
+  position: sticky;
+  top: 0;
+  background: var(--jsimples-bar);
+  text-align: left;
+  font-family: system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.1em 0.4em;
+}
+.jsimples-stack td {
+  padding: 0.05em 0.4em;
+  border-top: 1px solid var(--jsimples-border);
+  vertical-align: top;
+}
+.jsimples-stack-mark {
+  color: var(--jsimples-accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.jsimples-stack .jsimples-addr {
+  text-align: left;
+  white-space: nowrap;
+}
+.jsimples-stack-val {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.jsimples-stack-desc {
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--jsimples-muted);
+}
+.jsimples-frame-even { background: #f6f8fa; }
+.jsimples-frame-odd { background: #ddf4ff; }
+.jsimples-stack tr.jsimples-changed .jsimples-stack-val {
+  background: #fff8c5;
+}
+
+/* ------------------------------------------------- tabela de símbolos em árvore */
+.jsimples-toggle {
+  font: inherit;
+  font-family: var(--jsimples-mono);
+  width: 1.5em;
+  padding: 0;
+  margin-right: 0.35em;
+  line-height: 1.2;
+  border: 1px solid var(--jsimples-border);
+  border-radius: 3px;
+  background: var(--jsimples-bg);
+  cursor: pointer;
+}
+.jsimples-sym-child {
+  padding-left: 2.2em !important;
+}
+.jsimples-sym-row-child td {
+  background: #fbfcfd;
+  color: var(--jsimples-muted);
+}
+.jsimples-sym-row-child td:first-child {
+  color: var(--jsimples-text);
+}
+
+/* o atributo hidden vence regras de display deste arquivo */
+.jsimples [hidden] {
+  display: none !important;
+}
+.jsimples-inline .jsimples-panel-dbg {
+  max-height: 36em;
+}

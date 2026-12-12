@@ -23,7 +23,8 @@ linguagem ganhou os tipos `real` e `literal`, vetores e registros (veja
 | `index.html` | Página principal: editor, exemplos, saída, código MVS e tabela de símbolos. |
 | `embed.html` | Exemplo de página de texto com vários programas embutidos. |
 | `lib/simples.js` | Compilador gerado pelo Jison a partir de `compiler/simples.jison`. |
-| `lib/mvs.js` | Máquina virtual MVS. |
+| `lib/mvs.js` | Máquina virtual MVS, com modo passo a passo. |
+| `lib/instructions.js` | Descrição das instruções da MVS, mostrada pelo depurador. |
 | `lib/jsimples.js` | API (`JSimples.compile`, `JSimples.run`) e o componente (`JSimples.mount`, `JSimples.autoMount`). |
 | `lib/jsimples.css` | Estilos do componente. |
 | `lib/examples.js` | Programas de exemplo usados na página principal. |
@@ -47,9 +48,26 @@ Ctrl+Enter). A saída aparece na aba **Terminal**. Cada `leia` pede um valor ali
 mesmo: digite o valor e tecle Enter. Uma linha pode trazer vários números
 separados por espaço (`12 30`); os que sobram atendem aos próximos `leia`. Para um
 `literal`, a linha inteira é o valor. **Código MVS** compila e mostra as
-instruções geradas; a aba **Símbolos** mostra a tabela de símbolos. **■ Parar**
+instruções geradas; a aba **Símbolos** mostra a tabela de símbolos, com os campos sob
+cada registro e os parâmetros, variáveis locais e temporários sob cada rotina (o botão
+**+**/**−** mostra ou esconde esses itens). **■ Parar**
 interrompe a execução. Laços com mais de 100 000 desvios são interrompidos
 automaticamente. Valores lógicos aparecem como `V` e `F`.
+
+**🐞 Depurar** executa o programa uma instrução por vez, na aba **Depuração**:
+
+- a próxima instrução, com nome, descrição e efeito, destacada no Vetor P; a linha
+  correspondente do programa fica destacada no editor;
+- os registradores I, S e D e a cadeia de chamadas (principal → rotina → …);
+- a Pilha M, do topo para a base: endereço, valor e o que cada posição guarda
+  (variável global, `v[2]`, `p.x`, parâmetro, variável local, valor de retorno,
+  endereço de retorno, D salvo ou valor intermediário). Os quadros de cada rotina têm
+  cores alternadas, os valores que acabaram de mudar ficam destacados e as posições que
+  guardam endereços (`ref`, `@endereço`) mostram para onde apontam;
+- o terminal, logo abaixo, para os `leia` e `escreva`.
+
+**Passo ↓** (ou F10) executa a instrução seguinte; **Continuar** segue até o fim sem
+parar; **■ Parar** interrompe.
 
 ## Testes
 
@@ -139,6 +157,7 @@ Carregue os arquivos de `lib/` (ajuste os caminhos) e chame `JSimples.autoMount`
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/addon/mode/simple.js"></script>
 <script src="lib/simples.js"></script>
 <script src="lib/mvs.js"></script>
+<script src="lib/instructions.js"></script>
 <script src="lib/jsimples.js"></script>
 <script>document.addEventListener("DOMContentLoaded", () => JSimples.autoMount(".jsimples"));</script>
 ```
