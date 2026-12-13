@@ -230,7 +230,10 @@
 .jsimples-ask-field.jsimples-invalid {
   color: #ff7b72;
 }
-.jsimples-ask-field.jsimples-invalid + .jsimples-hint {
+.jsimples-ask-form {
+  display: contents; /* o campo continua item do flex da linha */
+}
+.jsimples-ask-form:has(.jsimples-invalid) + .jsimples-hint {
   color: #ff7b72;
 }
 
