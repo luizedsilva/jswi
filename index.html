@@ -49,7 +49,40 @@ fimprograma</div>
   <script src="lib/examples.js"></script>
   <script src="lib/jsimples.js"></script>
   <script>
-    window.jsimplesApp = JSimples.mount("#app");
+    // Parâmetros de URL (opcionais):
+    //   exemplo=nome   abre exemplo/nome.simples (os programas do livro de Algoritmos);
+    //                  a entrada sugerida vem de exemplo/exemplos.json
+    //   codigo=texto   abre o programa dado no próprio endereço
+    //   entrada=texto  valores sugeridos para os leia, mostrados no terminal
+    (async function () {
+      const p = new URLSearchParams(location.search);
+      const opts = {};
+      let entrada = p.get("entrada");
+      const nome = p.get("exemplo");
+      if (nome && /^[\w-]+$/.test(nome)) {
+        try {
+          const r = await fetch("exemplo/" + nome + ".simples", { cache: "no-cache" });
+          if (!r.ok) throw new Error(r.status);
+          opts.code = (await r.text()).replace(/\s+$/, "");
+          document.title = nome + " — jswi";
+          if (entrada == null) {
+            const lista = await fetch("exemplo/exemplos.json", { cache: "no-cache" })
+              .then((r) => (r.ok ? r.json() : []), () => []);
+            const ex = lista.find((e) => e.nome === nome);
+            if (ex && ex.entrada) entrada = ex.entrada;
+          }
+        } catch (e) {
+          opts.message = "Exemplo não encontrado: " + nome;
+        }
+      } else if (p.get("codigo")) {
+        opts.code = p.get("codigo");
+      }
+      if (opts.code && !opts.message) {
+        opts.message = "Pressione ▶ Executar (ou Ctrl+Enter)." +
+          (entrada ? " Experimente digitar: " + entrada : "");
+      }
+      window.jsimplesApp = JSimples.mount("#app", opts);
+    })();
   </script>
 </body>
 </html>

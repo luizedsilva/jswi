@@ -1,0 +1,15 @@
+programa sinal
+    real x
+inicio
+    escreva "Digite um número:"
+    leia x
+    se x > 0 entao
+        escreva x " é positivo"
+    senao
+        se x < 0 entao
+            escreva x " é negativo"
+        senao
+            escreva "o número é zero"
+        fimse
+    fimse
+fimprograma

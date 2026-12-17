@@ -1,0 +1,18 @@
+programa maior
+    inteiro i n valor maior
+inicio
+    escreva "Quantos valores?"
+    leia n
+    leia valor
+    maior <- valor
+    i <- 2
+    enquanto nao (i > n) faca
+        leia valor
+        se valor > maior entao
+            maior <- valor
+        senao
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "O maior valor é " maior
+fimprograma

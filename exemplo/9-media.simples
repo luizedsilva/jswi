@@ -1,0 +1,20 @@
+programa media
+    real nota soma
+    inteiro quantidade
+inicio
+    soma <- 0
+    quantidade <- 0
+    escreva "Nota (negativa para terminar):"
+    leia nota
+    enquanto nao (nota < 0) faca
+        soma <- soma + nota
+        quantidade <- quantidade + 1
+        escreva "Nota (negativa para terminar):"
+        leia nota
+    fimenquanto
+    se quantidade > 0 entao
+        escreva "Média das " quantidade " notas: " (soma / quantidade)
+    senao
+        escreva "Nenhuma nota foi digitada"
+    fimse
+fimprograma

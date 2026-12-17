@@ -1,0 +1,11 @@
+programa literais
+    literal nome sobrenome completo
+inicio
+    nome <- "Maria"
+    sobrenome <- "Silva"
+    completo <- nome + " " + sobrenome
+    escreva completo
+    escreva ("Sra. " + completo)
+    escreva "Ana vem antes de Bruno: " ("Ana" < "Bruno")
+    escreva "os nomes são iguais: " (nome = sobrenome)
+fimprograma

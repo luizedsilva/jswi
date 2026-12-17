@@ -1,0 +1,24 @@
+programa triangulo
+    real cateto1 cateto2
+    func real raiz(real v)
+        real r
+        inteiro i
+    inicio
+        r <- v
+        i <- 0
+        enquanto (v > 0) e (i < 20) faca
+            r <- (r + v / r) / 2
+            i <- i + 1
+        fimenquanto
+        raiz <- r
+    fimfunc
+    func real hipotenusa(real a real b)
+    inicio
+        hipotenusa <- raiz(a * a + b * b)
+    fimfunc
+inicio
+    escreva "Catetos:"
+    leia cateto1
+    leia cateto2
+    escreva "Hipotenusa: " hipotenusa(cateto1 cateto2)
+fimprograma

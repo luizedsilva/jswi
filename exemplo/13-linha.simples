@@ -1,0 +1,12 @@
+programa linha
+    proc separador()
+    inicio
+        escreva "------------------------------"
+    fimproc
+inicio
+    separador()
+    escreva "Relatório de vendas"
+    separador()
+    escreva "Total: R$ 1500"
+    separador()
+fimprograma

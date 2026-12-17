@@ -1,0 +1,25 @@
+programa bolha
+    inteiro v[6]
+    inteiro i aux
+    logico trocou
+inicio
+    leia v
+    escreva "Antes:  " v
+    trocou <- V
+    enquanto trocou faca
+        trocou <- F
+        i <- 0
+        enquanto i < 5 faca
+            se v[i] > v[i + 1] entao
+                aux <- v[i]
+                v[i] <- v[i + 1]
+                v[i + 1] <- aux
+                trocou <- V
+            senao
+            fimse
+            i <- i + 1
+        fimenquanto
+        escreva "        " v
+    fimenquanto
+    escreva "Depois: " v
+fimprograma

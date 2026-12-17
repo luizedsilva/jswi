@@ -1,0 +1,15 @@
+programa relacoes
+    real a b c
+    literal nome
+inicio
+    a <- 1
+    b <- 2
+    c <- 5
+    nome <- "João"
+    escreva "b * b - 4 * a * c = " (b * b - 4 * a * c)
+    escreva "b * b - 4 * a * c < 0: " (b * b - 4 * a * c < 0)
+    escreva "a + b = c: " (a + b = c)
+    escreva "a é diferente de b: " (nao (a = b))
+    escreva "c é maior ou igual a 5: " (nao (c < 5))
+    escreva "o nome é João: " (nome = "João")
+fimprograma

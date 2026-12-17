@@ -1,0 +1,30 @@
+programa insercao
+    inteiro v[6]
+    inteiro i j x
+    logico procura
+inicio
+    leia v
+    escreva "Antes:  " v
+    i <- 1
+    enquanto i < 6 faca
+        x <- v[i]
+        j <- i - 1
+        procura <- V
+        enquanto procura faca
+            se j < 0 entao
+                procura <- F
+            senao
+                se x < v[j] entao
+                    v[j + 1] <- v[j]
+                    j <- j - 1
+                senao
+                    procura <- F
+                fimse
+            fimse
+        fimenquanto
+        v[j + 1] <- x
+        escreva "        " v
+        i <- i + 1
+    fimenquanto
+    escreva "Depois: " v
+fimprograma

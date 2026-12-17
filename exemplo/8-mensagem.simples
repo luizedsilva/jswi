@@ -1,0 +1,12 @@
+programa mensagem
+    inteiro a b c
+inicio
+    leia a
+    leia b
+    leia c
+    se a + b < c entao
+        escreva "A soma de a e b é menor que c"
+    senao
+    fimse
+    escreva "Fim do programa"
+fimprograma

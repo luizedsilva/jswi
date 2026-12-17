@@ -1,0 +1,11 @@
+programa intervalo
+    inteiro n
+inicio
+    escreva "Digite um número de 1 a 10:"
+    leia n
+    se nao (n < 1) e nao (n > 10) entao
+        escreva "Obrigado, " n " está no intervalo"
+    senao
+        escreva "Valor inválido: " n " não está entre 1 e 10"
+    fimse
+fimprograma

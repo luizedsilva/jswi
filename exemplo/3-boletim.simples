@@ -1,0 +1,21 @@
+programa boletim
+    inteiro n i aprovados
+    real nota1 nota2 media
+inicio
+    leia n
+    aprovados <- 0
+    i <- 1
+    enquanto nao (i > n) faca
+        leia nota1
+        leia nota2
+        media <- (nota1 + nota2) / 2
+        se media < 6 entao
+            escreva "Aluno " i ": média " media ", reprovado"
+        senao
+            escreva "Aluno " i ": média " media ", aprovado"
+            aprovados <- aprovados + 1
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "Aprovados: " aprovados " de " n
+fimprograma

@@ -1,0 +1,8 @@
+programa iniciais
+    inteiro i
+    real r
+    logico l
+    literal s
+inicio
+    escreva "[" i "] [" r "] [" l "] [" s "]"
+fimprograma

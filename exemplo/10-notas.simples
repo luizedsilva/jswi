@@ -1,0 +1,25 @@
+programa notas
+    real nota[10]
+    real soma media
+    inteiro i quantidade
+inicio
+    soma <- 0
+    i <- 0
+    enquanto i < 10 faca
+        leia nota[i]
+        soma <- soma + nota[i]
+        i <- i + 1
+    fimenquanto
+    media <- soma / 10
+    quantidade <- 0
+    i <- 0
+    enquanto i < 10 faca
+        se nota[i] > media entao
+            quantidade <- quantidade + 1
+        senao
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "Média da turma: " media
+    escreva "Alunos com nota acima da média: " quantidade
+fimprograma

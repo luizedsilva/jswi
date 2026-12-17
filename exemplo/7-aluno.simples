@@ -1,0 +1,11 @@
+programa aluno
+    literal nome
+    real nota
+inicio
+    escreva "Nome do aluno:"
+    leia nome
+    escreva "Nota:"
+    leia nota
+    escreva "Aluno: " nome
+    escreva "Nota: " nota ", o dobro da nota é " (nota * 2)
+fimprograma

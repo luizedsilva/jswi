@@ -1,0 +1,11 @@
+programa parimpar
+    inteiro n
+inicio
+    escreva "Digite um número inteiro:"
+    leia n
+    se n - (n div 2) * 2 = 0 entao
+        escreva n " é par"
+    senao
+        escreva n " é ímpar"
+    fimse
+fimprograma

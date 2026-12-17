@@ -1,0 +1,11 @@
+programa meio
+    inteiro a
+inicio
+    leia a
+    escreva a
+    enquanto nao (a < 0) faca
+        a <- a - 1
+        escreva a
+    fimenquanto
+    escreva "Fim da repetição"
+fimprograma

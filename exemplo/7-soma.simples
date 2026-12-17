@@ -1,0 +1,7 @@
+programa soma
+    inteiro x y
+inicio
+    leia x
+    leia y
+    escreva "Soma: " (x + y)
+fimprograma

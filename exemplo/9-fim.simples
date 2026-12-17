@@ -1,0 +1,13 @@
+programa fim
+    inteiro a
+    logico terminou
+inicio
+    leia a
+    terminou <- F
+    enquanto nao terminou faca
+        escreva a
+        a <- a - 1
+        terminou <- a < 0
+    fimenquanto
+    escreva "Fim da repetição"
+fimprograma

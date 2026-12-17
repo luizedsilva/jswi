@@ -1,0 +1,8 @@
+programa temperatura
+    real celsius fahrenheit
+inicio
+    escreva "Temperatura em graus Celsius:"
+    leia celsius
+    fahrenheit <- celsius * 9 / 5 + 32
+    escreva "Em graus Fahrenheit: " fahrenheit
+fimprograma

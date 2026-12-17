@@ -1,0 +1,18 @@
+programa vetores
+    real notas[5]
+    func real media(ref real v[5])
+        real soma
+        inteiro i
+    inicio
+        soma <- 0
+        i <- 0
+        enquanto i < 5 faca
+            soma <- soma + v[i]
+            i <- i + 1
+        fimenquanto
+        media <- soma / 5
+    fimfunc
+inicio
+    leia notas
+    escreva "Média: " media(notas)
+fimprograma

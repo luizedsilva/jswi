@@ -1,0 +1,21 @@
+programa media
+    real x[100]
+    real soma media
+    inteiro i n
+inicio
+    escreva "Quantidade de valores (até 100):"
+    leia n
+    i <- 0
+    enquanto i < n faca
+        leia x[i]
+        i <- i + 1
+    fimenquanto
+    soma <- 0
+    i <- 0
+    enquanto nao (i > n - 1) faca
+        soma <- soma + x[i]
+        i <- i + 1
+    fimenquanto
+    media <- soma / n
+    escreva "Média: " media
+fimprograma

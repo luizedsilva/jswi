@@ -1,0 +1,10 @@
+programa contador
+    inteiro x
+inicio
+    x <- 5
+    escreva "x vale " x
+    x <- x + 1
+    escreva "x vale " x
+    x <- x * 2
+    escreva "x vale " x
+fimprograma

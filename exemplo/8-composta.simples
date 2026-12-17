@@ -1,0 +1,14 @@
+programa composta
+    real a b x y
+inicio
+    leia a
+    leia b
+    se a = b entao
+        x <- 1,5
+        y <- 2,5
+    senao
+        x <- 0 - 1,5
+        y <- 0 - 2,5
+    fimse
+    escreva x " " y
+fimprograma

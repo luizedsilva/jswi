@@ -1,0 +1,12 @@
+programa prioridades
+    logico a b c
+inicio
+    a <- V
+    b <- V
+    c <- F
+    escreva "a ou b e c        = " (a ou b e c)
+    escreva "a ou (b e c)      = " (a ou (b e c))
+    escreva "(a ou b) e c      = " ((a ou b) e c)
+    escreva "nao c e a         = " (nao c e a)
+    escreva "1 + 2 > 2 e 3 < 4 = " (1 + 2 > 2 e 3 < 4)
+fimprograma

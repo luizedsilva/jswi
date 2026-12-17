@@ -1,0 +1,19 @@
+programa passagem
+    inteiro x
+    proc dobravalor(inteiro n)
+    inicio
+        n <- n * 2
+        escreva "  dentro de dobravalor: n = " n
+    fimproc
+    proc dobraref(ref inteiro n)
+    inicio
+        n <- n * 2
+        escreva "  dentro de dobraref: n = " n
+    fimproc
+inicio
+    x <- 5
+    dobravalor(x)
+    escreva "depois de dobravalor: x = " x
+    dobraref(x)
+    escreva "depois de dobraref: x = " x
+fimprograma

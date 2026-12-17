@@ -1,0 +1,8 @@
+programa exemplo
+    inteiro matriz[3][3]
+inicio
+    leia matriz
+    escreva matriz
+    escreva "matriz[1][2] = " matriz[1][2]
+    escreva "Linha 1: " matriz[1]
+fimprograma

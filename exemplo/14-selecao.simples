@@ -1,0 +1,25 @@
+programa selecao
+    inteiro v[6]
+    inteiro i j menor aux
+inicio
+    leia v
+    escreva "Antes:  " v
+    i <- 0
+    enquanto i < 5 faca
+        menor <- i
+        j <- i + 1
+        enquanto j < 6 faca
+            se v[j] < v[menor] entao
+                menor <- j
+            senao
+            fimse
+            j <- j + 1
+        fimenquanto
+        aux <- v[i]
+        v[i] <- v[menor]
+        v[menor] <- aux
+        escreva "        " v
+        i <- i + 1
+    fimenquanto
+    escreva "Depois: " v
+fimprograma

@@ -1,0 +1,7 @@
+programa vetorinteiro
+    inteiro v[5]
+inicio
+    leia v
+    escreva v
+    escreva "Primeiro: " v[0] ", último: " v[4]
+fimprograma

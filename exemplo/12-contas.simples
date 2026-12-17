@@ -1,0 +1,30 @@
+programa contas
+    def
+        literal nome
+        real saldo
+    fimdef Cliente
+    registro Cliente conta[4]
+    real total
+    inteiro i
+inicio
+    i <- 0
+    enquanto i < 4 faca
+        escreva "Nome do cliente " (i + 1) ":"
+        leia conta[i].nome
+        escreva "Saldo:"
+        leia conta[i].saldo
+        i <- i + 1
+    fimenquanto
+    total <- 0
+    escreva "Clientes com saldo negativo:"
+    i <- 0
+    enquanto i < 4 faca
+        total <- total + conta[i].saldo
+        se conta[i].saldo < 0 entao
+            escreva "   " conta[i].nome ": " conta[i].saldo
+        senao
+        fimse
+        i <- i + 1
+    fimenquanto
+    escreva "Saldo total: " total
+fimprograma

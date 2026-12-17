@@ -1,0 +1,15 @@
+programa trocar
+    inteiro a b
+    proc troca(ref inteiro x ref inteiro y)
+        inteiro aux
+    inicio
+        aux <- x
+        x <- y
+        y <- aux
+    fimproc
+inicio
+    a <- 3
+    b <- 5
+    troca(a b)
+    escreva "a = " a ", b = " b
+fimprograma

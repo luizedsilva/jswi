@@ -1,0 +1,13 @@
+programa fibonacci
+    inteiro L anterior atual novo
+inicio
+    leia L
+    anterior <- 0
+    atual <- 1
+    enquanto atual < L faca
+        escreva atual
+        novo <- anterior + atual
+        anterior <- atual
+        atual <- novo
+    fimenquanto
+fimprograma

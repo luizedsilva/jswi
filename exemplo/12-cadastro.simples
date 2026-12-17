@@ -1,0 +1,13 @@
+programa cadastro
+    def
+        literal nome
+        inteiro idade
+        real salario
+    fimdef Pessoa
+    registro Pessoa p
+inicio
+    p.nome <- "Maria"
+    p.idade <- 30
+    p.salario <- 3500,5
+    escreva p.nome " (" p.idade " anos): R$ " p.salario
+fimprograma

@@ -1,0 +1,8 @@
+programa sequencial
+    real a b c
+inicio
+    leia a
+    leia b
+    c <- (a + b) / b
+    escreva a " " b " " c
+fimprograma

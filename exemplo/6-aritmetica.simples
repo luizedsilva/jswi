@@ -1,0 +1,14 @@
+programa aritmetica
+    inteiro a b
+inicio
+    a <- 17
+    b <- 5
+    escreva "a + b = " (a + b)
+    escreva "a - b = " (a - b)
+    escreva "a * b = " (a * b)
+    escreva "a / b = " (a / b) "  (divisão real)"
+    escreva "a div b = " (a div b) "  (divisão inteira: o quociente)"
+    escreva "resto de a por b = " (a - (a div b) * b)
+    escreva "2 + 3 * 4 = " (2 + 3 * 4)
+    escreva "(2 + 3) * 4 = " ((2 + 3) * 4)
+fimprograma

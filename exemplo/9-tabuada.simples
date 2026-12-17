@@ -1,0 +1,10 @@
+programa tabuada
+    inteiro n i
+inicio
+    leia n
+    i <- 1
+    enquanto nao (i > 10) faca
+        escreva n " x " i " = " (n * i)
+        i <- i + 1
+    fimenquanto
+fimprograma

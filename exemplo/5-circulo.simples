@@ -1,0 +1,11 @@
+programa circulo
+    // Calcula a área e o perímetro de um círculo de raio conhecido.
+    real raio            // raio do círculo, em metros
+    real area perimetro  // resultados do cálculo
+inicio
+    raio <- 2,5
+    area <- 3,14159 * raio * raio
+    perimetro <- 2 * 3,14159 * raio
+    escreva "Área: " area " metros quadrados"
+    escreva "Perímetro: " perimetro " metros"
+fimprograma

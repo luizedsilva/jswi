@@ -1,0 +1,11 @@
+programa maior
+    inteiro a b
+inicio
+    leia a
+    leia b
+    se a > b entao
+        escreva "O maior é " a
+    senao
+        escreva "O maior é " b
+    fimse
+fimprograma

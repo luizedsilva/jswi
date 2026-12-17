@@ -1,0 +1,30 @@
+programa ficha
+    def
+        literal rua
+        inteiro numero
+        literal cep
+    fimdef Endereco
+    def
+        inteiro numero
+        literal nome
+        registro Endereco endereco
+        literal estadocivil
+        real salario
+    fimdef Funcionario
+    registro Funcionario f g
+inicio
+    f.numero <- 22345
+    f.nome <- "Joaquim José da Silva Xavier"
+    f.endereco.rua <- "Rua Tiradentes"
+    f.endereco.numero <- 1500
+    f.endereco.cep <- "36325-000"
+    f.estadocivil <- "solteiro"
+    f.salario <- 2000
+    g <- f
+    g.numero <- 22346
+    g.nome <- "Maria Pereira"
+    g.estadocivil <- "casada"
+    escreva f.numero " - " f.nome ", " f.estadocivil ", R$ " f.salario
+    escreva f.endereco.rua ", " f.endereco.numero " - " f.endereco.cep
+    escreva g.numero " - " g.nome ", " g.estadocivil ", R$ " g.salario
+fimprograma

@@ -1,0 +1,9 @@
+programa media
+    real a b
+    literal nome
+inicio
+    leia nome
+    leia a
+    leia b
+    escreva nome ", média " ((a + b) / 2)
+fimprograma

@@ -1,0 +1,20 @@
+programa atribuicoes
+    inteiro k n n2
+    real soma media x y
+    logico teste cod sim
+    literal cor
+inicio
+    k <- 1
+    cor <- "VERDE"
+    teste <- F
+    soma <- 17
+    n <- 4
+    media <- soma / n
+    n2 <- 3
+    cod <- nao (n2 + 1 < 5)
+    x <- 0
+    y <- 2
+    sim <- x = 0 e nao (y = 2)
+    escreva "k = " k ", cor = " cor ", teste = " teste
+    escreva "media = " media ", cod = " cod ", sim = " sim
+fimprograma

@@ -1,0 +1,26 @@
+programa boletim
+    real nota[3][4]
+    real soma
+    inteiro aluno prova
+inicio
+    aluno <- 0
+    enquanto aluno < 3 faca
+        prova <- 0
+        enquanto prova < 4 faca
+            leia nota[aluno][prova]
+            prova <- prova + 1
+        fimenquanto
+        aluno <- aluno + 1
+    fimenquanto
+    aluno <- 0
+    enquanto aluno < 3 faca
+        soma <- 0
+        prova <- 0
+        enquanto prova < 4 faca
+            soma <- soma + nota[aluno][prova]
+            prova <- prova + 1
+        fimenquanto
+        escreva nota[aluno] " - média " (soma / 4)
+        aluno <- aluno + 1
+    fimenquanto
+fimprograma

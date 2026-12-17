@@ -1,0 +1,13 @@
+programa declaracoes
+    inteiro idade
+    real altura
+    logico aprovado
+    literal nome
+inicio
+    idade <- 19
+    altura <- 1,75
+    aprovado <- V
+    nome <- "Ana"
+    escreva nome " tem " idade " anos e " altura " m de altura."
+    escreva "Aprovada? " aprovado
+fimprograma
