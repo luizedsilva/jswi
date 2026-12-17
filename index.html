@@ -22,6 +22,14 @@
     header a { color: #79c0ff; font-size: 0.85rem; margin-left: auto; }
     main { flex: 1; min-height: 0; padding: 0.6em; }
     #app { height: 100%; margin: 0; }
+    /* celular: o componente fica empilhado (lib/jsimples.css) e a página rola */
+    @media (max-width: 800px) {
+      html, body { height: auto; }
+      header span { display: none; }
+      header a { margin-left: 0; }
+      main { padding: 0.4em; }
+      #app { height: auto; }
+    }
   </style>
 </head>
 <body>

@@ -54,14 +54,42 @@
 .jsimples-page .jsimples-panel-out .jsimples-terminal {
   max-height: none;
 }
+/* Tela estreita (celular): tudo empilhado e a página rola. O editor tem altura
+   fixa, as variáveis da depuração ficam logo abaixo dele (e não ao lado, onde
+   sairiam da tela) e o terminal vem depois. A coluna é minmax(0, 1fr): com 1fr,
+   o grid não a deixa ficar mais estreita que o conteúdo e o resto é cortado. */
 @media (max-width: 800px) {
   .jsimples-page .jsimples-root {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(18em, 3fr) minmax(12em, 2fr);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    height: auto;
   }
   .jsimples-page .jsimples-left {
     border-right: 0;
     border-bottom: 1px solid var(--jsimples-border);
+  }
+  .jsimples-page .jsimples-edrow {
+    flex: none;
+    flex-direction: column;
+  }
+  .jsimples-page .jsimples-editor {
+    flex: none;
+    height: 22em;
+  }
+  .jsimples-page .jsimples-vars {
+    flex: none;
+    max-height: 16em;
+    border-left: 0;
+    border-top: 1px solid var(--jsimples-border);
+  }
+  .jsimples-page .jsimples-panel {
+    flex: none;
+    min-height: 14em;
+    max-height: 60vh;
+  }
+  .jsimples-page .jsimples-panel-out .jsimples-terminal {
+    min-height: 14em;
+    max-height: 60vh;
   }
 }
 
