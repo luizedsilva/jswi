@@ -354,6 +354,82 @@ como na v2. Diferenças em relação às 31 instruções originais:
 Valores lógicos ficam como `V` e `F` na pilha e no terminal. `DIVI` e `DIVR`
 param a execução em divisão por zero.
 
+#### Endereços calculados: `@endereço`, `@elemento` e `@base`
+
+O endereço de uma variável simples ou de um campo (`x`, `p.y`, `a.nascimento.ano`) é
+conhecido na compilação: o acesso vira `CRVG`/`ARZG` (global) ou `CRVL`/`ARZL` (local),
+com o deslocamento do campo já somado. Todo acesso com índice (`v[i]`, `m[i][j]`, e
+também `v[2]` ou `m[1][0]`, pois o índice constante não é resolvido na compilação) tem
+o endereço calculado na execução. Ele é calculado na pilha, mas a MVS não
+carrega nem armazena pelo endereço que está no topo: `CRVI k` e `ARMI k` leem o endereço
+de uma posição de memória (`M[M[D+k]]`). Por isso o endereço calculado é guardado num
+temporário e acessado por `CRVI`/`ARMI`.
+
+Cada escopo (o programa principal e cada rotina) tem um único conjunto de temporários,
+criado no primeiro acesso calculado e colocado logo depois das variáveis, no `AMEM`.
+**Todos os vetores e matrizes do escopo dividem os mesmos temporários**:
+
+| Temporário | Guarda | Fica em uso |
+| --- | --- | --- |
+| `@endereço` | o endereço do destino de uma gravação (`v[i] <- …`, `leia v[i]`, destino de uma cópia, vetor inteiro no `escreva`) | da preparação do destino até o `ARMI` final, durante toda a expressão da direita |
+| `@elemento` | o endereço de uma leitura (`… <- v[i]`) ou de um elemento `base + deslocamento` numa cópia | duas instruções: o `ARZG`/`ARZL` que o grava e o `CRVI`/`ARMI` logo em seguida |
+| `@base` | o endereço da origem numa cópia de vetor ou registro inteiro calculado (`m[i] <- m[0]`) | o laço da cópia |
+
+`@endereço` e `@elemento` nascem juntos; `@base` só aparece se houver uma cópia de
+agregado com origem calculada. Dividir os temporários é seguro porque `@elemento` é
+usado logo depois de gravado, e a expressão da direita só faz leituras, que nunca
+tocam em `@endereço`. Uma função chamada no meio da expressão tem os próprios
+temporários no seu registro de ativação. Na cópia, destino e origem precisam ficar
+guardados ao mesmo tempo, e por isso há o terceiro temporário.
+
+O endereço de um acesso é o da variável mais o índice vezes o tamanho do elemento:
+em `inteiro m[2][3]`, `m[i][j]` fica em `&m + i·3 + j`. No programa principal `D = −1`,
+então o operando de `CRVI`/`ARMI` para um temporário global é o endereço dele mais 1;
+dentro de rotinas é o próprio endereço.
+
+Exemplo, com `a` em 0–2, `b` em 3–5, `m` em 6–11, `i` em 12, `j` em 13 e os
+temporários `@endereço` em 14, `@elemento` em 15 e `@base` em 16 (`AMEM 17`):
+
+```
+programa exemplo
+    inteiro a[3] b[3] m[2][3] i j
+inicio
+    i <- 1
+    j <- 2
+    a[i] <- b[j] + m[i][j]
+    m[i] <- m[0]
+fimprograma
+```
+
+`a[i] <- b[j] + m[i][j]` calcula o destino primeiro e usa `@elemento` duas vezes:
+
+```
+CREG 0; CRVG 12; SOMA; ARZG 14         @endereço ← &a + i
+CREG 3; CRVG 13; SOMA; ARZG 15         @elemento ← &b + j
+CRVI 16                                empilha b[j]
+CREG 6; CRVG 12; CRCT 3; MULT; SOMA    &m + i·3
+CRVG 13; SOMA; ARZG 15                 @elemento ← &m + i·3 + j
+CRVI 16                                empilha m[i][j]
+SOMA
+ARMI 15                                M[@endereço] ← resultado
+```
+
+`m[i] <- m[0]` copia uma linha inteira, com os dois lados calculados:
+
+```
+CREG 6; CRVG 12; CRCT 3; MULT; SOMA; ARZG 14    @endereço ← &m[i]  (destino)
+CREG 6; CRCT 0; CRCT 3; MULT; SOMA; ARZG 16     @base ← &m[0]      (origem)
+CRVI 17; ARMI 15                                posição 0: M[@endereço] ← M[@base]
+CRVG 16; CRCT 1; SOMA; ARZG 15; CRVI 16         posição 1: lê M[@base + 1]
+CRVG 14; CRCT 1; SOMA; ARZG 15; ARMI 16                    grava em M[@endereço + 1]
+…                                               posição 2, igual
+```
+
+Não há temporário quando o endereço é fixo (a cópia `b <- a` vira só pares
+`CRVG`/`ARZG`, posição por posição) nem num parâmetro `ref` usado diretamente (`v`
+inteiro ou um escalar `ref`), porque o próprio parâmetro já guarda um endereço. Com `v`
+por `ref`, `v[i]` começa com `CRVL v` e segue o caminho calculado.
+
 ## Alterar a gramática
 
 O compilador tem duas fases, as duas em `compiler/simples.jison`: as regras da
